@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Tienda Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Mi Tienda <em>Online</em></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#">Inicio</a>
+        <a href="#">Categorías</a>
+        <a href="#">Ofertas</a>
+      </nav>
+      <button class="carrito-btn" id="carritoBtn">
+        🛍️ Carrito <span class="carrito-count" id="carritoCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">✦ Semana 4 · Herramientas de Desarrollo</p>
+      <h1 class="hero-title">Tecnología al<br><span class="highlight">mejor precio</span></h1>
+      <p class="hero-sub">Los mejores gadgets, envío gratis en pedidos mayores a $500.</p>
+      <a href="#productos" class="hero-cta">Ver productos →</a>
+    </div>
+    <div class="hero-deco"></div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <main id="productos">
+    <h2 class="section-title">Nuestros Productos</h2>
+
+    <div class="productos">
+
+      <div class="producto" data-nombre="Laptop Pro" data-precio="999">
+        <div class="producto-badge">⭐ Top ventas</div>
+        <div class="producto-img">💻</div>
+        <div class="producto-info">
+          <h3>Laptop Pro</h3>
+          <p class="producto-desc">Intel Core i7, 16GB RAM, 512GB SSD. Perfecta para desarrollo.</p>
+          <div class="producto-footer">
+            <span class="precio"><strong>$999</strong></span>
+            <button class="btn-comprar">Agregar 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto" data-nombre="iPhone 15" data-precio="899">
+        <div class="producto-badge nuevo">🆕 Nuevo</div>
+        <div class="producto-img">📱</div>
+        <div class="producto-info">
+          <h3>iPhone 15</h3>
+          <p class="producto-desc">Chip A16 Bionic, cámara 48MP, Dynamic Island. El más avanzado.</p>
+          <div class="producto-footer">
+            <span class="precio"><strong>$899</strong></span>
+            <button class="btn-comprar">Agregar 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto" data-nombre="AirPods Pro" data-precio="249">
+        <div class="producto-badge oferta">🔥 Oferta</div>
+        <div class="producto-img">🎧</div>
+        <div class="producto-info">
+          <h3>AirPods Pro</h3>
+          <p class="producto-desc">Cancelación activa de ruido, audio espacial, hasta 30h batería.</p>
+          <div class="producto-footer">
+            <span class="precio"><strong>$249</strong></span>
+            <button class="btn-comprar">Agregar 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto" data-nombre="iPad Air" data-precio="599">
+        <div class="producto-img">🖥️</div>
+        <div class="producto-info">
+          <h3>iPad Air</h3>
+          <p class="producto-desc">Pantalla Liquid Retina 10.9", chip M1, compatible con Apple Pencil.</p>
+          <div class="producto-footer">
+            <span class="precio"><strong>$599</strong></span>
+            <button class="btn-comprar">Agregar 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto" data-nombre="Samsung Galaxy S24" data-precio="799">
+        <div class="producto-badge nuevo">🆕 Nuevo</div>
+        <div class="producto-img">📲</div>
+        <div class="producto-info">
+          <h3>Samsung Galaxy S24</h3>
+          <p class="producto-desc">Snapdragon 8 Gen 3, pantalla AMOLED 120Hz, cámara 200MP.</p>
+          <div class="producto-footer">
+            <span class="precio"><strong>$799</strong></span>
+            <button class="btn-comprar">Agregar 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto" data-nombre="Apple Watch Ultra" data-precio="799">
+        <div class="producto-badge oferta">🔥 Oferta</div>
+        <div class="producto-img">⌚</div>
+        <div class="producto-info">
+          <h3>Apple Watch Ultra</h3>
+          <p class="producto-desc">GPS de precisión, titanio, resistente al agua hasta 100m.</p>
+          <div class="producto-footer">
+            <span class="precio"><strong>$799</strong></span>
+            <button class="btn-comprar">Agregar 🛒</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL CARRITO -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛍️ Tu Carrito</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <p class="carrito-vacio">Tu carrito está vacío.</p>
+      </div>
+      <div class="modal-footer" id="modalFooter" style="display:none">
+        <span class="total-label">Total: <strong id="totalPrecio">$0</strong></span>
+        <button class="btn-checkout">Comprar ahora ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Mi Tienda Online · Proyecto Semana 4 · Dr. Lino Martin Quispe Tincopa</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
